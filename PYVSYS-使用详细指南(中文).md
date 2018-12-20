@@ -186,6 +186,26 @@ False
 >>> restore_account = Account(chain=chain, private_key=pk)
 ```
 
+* 检查全节点是否正常运转
+
+为了保证发出去的交易能广播到全网，我们用```check_node()```方法来检查全节点是否运转正常，正常连通主网情况下全节点的区块高度是不断增加的。检查全节点有两种方法调用。
+
+下面这种调用方法会检查全节点的区块高度是否不断增加。这种检查方法建议放在定期任务中定时对自己的全节点进行检查。
+
+```python
+>>> # 如果节点正常，返回 True；否则返回 False。
+>>> my_account.check_node()
+True
+```
+
+另一个方法是用参考节点来对比验证自己的全节点是否正常。这样的好处不仅是检查高度，同时也会确保没有短暂的分叉发生。这种检查建议在做关键交易前进行以确保交易能广播到全网。
+
+```python
+>>> # 如果节点正常，返回 True；否则返回 False。
+>>> my_account.check_node("http://<reference node ip>:9922")
+False
+```
+
 * 发送交易请求
 
 （默认的交易费是0.1 VSYS，这个交易费也是最小的交易费用。fee_scale目前必须是固定值100）
@@ -236,6 +256,16 @@ Amount: 100000000
 ```shell
 >>> print("Transaction fee: {}".format(resp['fee']))
 Transaction fee: 10000000
+```
+
+* 确认交易记录已经上链
+
+根据交易ID调用 `check_tx()` 方法可以用来确认记录是否已经在链上。`confirmations`变量应该设置为**M * 超级节点数量 + 1** (M是当交易发送后为确保交易在链上可以等待的最大分钟)。因为可能有超级节点出块慢导致的短期分叉的情况，有些区块可能会被撤回。所以理论上如果填的confirmations值越大，则被误确认的交易发生概率就越小。目前全网有15个超级节点，所以我们建议`confirmations`最好大于15。例如，为了确认刚发送完的交易在链上您可以等待2分钟，那么confirmations值应该设为 2*15+1=31 :
+
+```python
+>>> tx_id = "dE4s1joxLqP1sSVRBB1KmEfB6a3vND2k3Uwsao12paG"
+>>> my_account.check_tx(tx_id, 31)
+True
 ```
 
 * 获取交易历史
