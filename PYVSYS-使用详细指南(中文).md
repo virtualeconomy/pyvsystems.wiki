@@ -160,7 +160,7 @@ False
 	'regular': 0, 		# 常规余额
 	'available': 0,  	# 可用余额 (常规余额 - 借出的钱)
 	'effective': 0,  	# 有效余额 (常规余额 - 借出的钱 + 借入的钱)
-	'mintingAverage': 0,  # 挖矿用的计算值
+	'mintingAverage': 0,    # 竞选超级节点挖矿用的计算值
 	'height': 643936, 
 	'publicKey': '8PtidoeohqEyAyuqdBGudWfr7i1mUVrhNkQHNRfvaXvq', 
 	'address': 'AU1vwC7C6CqV2q4oZYFNTbBJYNaakMBQyZV'
