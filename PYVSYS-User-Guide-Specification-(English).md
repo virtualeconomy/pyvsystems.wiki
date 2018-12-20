@@ -186,6 +186,26 @@ The account data is only stored in memory. It would be better to backup the priv
 >>> restore_account = Account(chain=chain, private_key=pk)
 ```
 
+* Check full node is active or not
+
+To ensure the payment could be sent to the chain, we could use ```check_node()``` method to check whether the full node is keeping update height. There is two ways to call this method.
+
+The following method will check the full node is keeping update height or not. We suggest call this method in scheduled task.
+
+```python
+>>> # Return True if the full node is OK. Otherwise, return False
+>>> my_account.check_node()
+True
+```
+
+The other method is check with reference full node. Not only check high, but also ensure no short-term fork. We suggest call this method before do important payment.
+
+```python
+>>> # Return True if the full node is OK. Otherwise, return False
+>>> my_account.check_node("http://<reference node ip>:9922")
+False
+```
+
 * Send payment transaction
 
 (The default transaction fee is 0.1 VSYS, which is minimum transaction fee. fee_scale should be 100.)
@@ -236,6 +256,16 @@ To show the transaction fee from response,
 ```shell
 >>> print("Transaction fee: {}".format(resp['fee']))
 Transaction fee: 10000000
+```
+
+* Confirm the transaction in Chain
+
+Call `check_tx` method with transaction id to confirm. The `confirmations` should set to **M * super_node_num + 1** (M = max accept waiting minutes since transaction sent). As the short-term fork case would be happened, some blocks have chance to be rolled back. So the greater confirmations you set, the less false confirm in chain case will be occurred. Currently, super node num is 15. So we suggest the `confirmations` set more than 15. For example, if you could wait 2 minutes to confirm a transaction, which just sent, in chain, then confirmations should be 2*15+1=31:
+
+```python
+>>> tx_id = "dE4s1joxLqP1sSVRBB1KmEfB6a3vND2k3Uwsao12paG"
+>>> my_account.check_tx(tx_id, 31)
+True
 ```
 
 * Get transation history
