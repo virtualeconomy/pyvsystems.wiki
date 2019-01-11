@@ -1,4 +1,4 @@
-## Start VSYS client
+## Start V Systems Python client
 
 ### Step 1: Prepare
 
@@ -14,8 +14,8 @@ $ python3 get-pip.py
 Download vsys python library source code from GitHub. And then install the required library.
 
 ```shell
-$ git clone https://github.com/virtualeconomy/pyvsys.git
-$ pip3 install -r ./pyvsys/requirements.txt
+$ git clone https://github.com/virtualeconomy/pyvsystems.git
+$ pip3 install -r ./pyvsystems.git/requirements.txt
 ```
 
 ### Step 2: Run
@@ -31,12 +31,12 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
 
-First of all, import pyvsys package and Account class
+First of all, import pyvsystems package and Account class
 
 ```python
->>> import pyvsys as pv
->>> from pyvsys import Account
->>> from pyvsys import Wrapper
+>>> import pyvsystems as pv
+>>> from pyvsystems import Account
+>>> from pyvsystems import Wrapper
 >>> import datetime
 >>> import base58
 ```
@@ -288,9 +288,9 @@ To exit the Python console, press `Ctrl + D` or type "exit()"
 ```python
 import base58
 import datetime
-import pyvsys as pv
-from pyvsys import Account
-from pyvsys.error import *
+import pyvsystems as pv
+from pyvsystems import Account
+from pyvsystems.error import *
 
 
 def test_payment():
