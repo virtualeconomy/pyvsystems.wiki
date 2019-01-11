@@ -1,4 +1,4 @@
-## 启动VSYS客户端
+## 启动V Systems Python客户端
 
 ### 第一步: 准备
 
@@ -10,11 +10,11 @@ $ curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
 $ python3 get-pip.py
 ```
 
-在GitHub上下载vsys python库的源代码。然后安装项目所需的依赖库。
+在GitHub上下载v systems python库的源代码。然后安装项目所需的依赖库。
 
 ```shell
-$ git clone https://github.com/virtualeconomy/pyvsys.git
-$ pip3 install -r ./pyvsys/requirements.txt
+$ git clone https://github.com/virtualeconomy/pyvsystems.git
+$ pip3 install -r ./pyvsystems/requirements.txt
 ```
 
 ### 第二步: 运行
@@ -33,9 +33,9 @@ Type "help", "copyright", "credits" or "license" for more information.
 首先，我们导入需要的包和类
 
 ```python
->>> import pyvsys as pv
->>> from pyvsys import Account
->>> from pyvsys import Wrapper
+>>> import pyvsystems as pv
+>>> from pyvsystems import Account
+>>> from pyvsystems import Wrapper
 >>> import datetime
 >>> import base58
 ```
@@ -288,9 +288,9 @@ True
 ```python
 import base58
 import datetime
-import pyvsys as pv
-from pyvsys import Account
-from pyvsys.error import *
+import pyvsystems as pv
+from pyvsystems import Account
+from pyvsystems.error import *
 
 
 def test_payment():
