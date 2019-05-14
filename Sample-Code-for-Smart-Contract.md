@@ -26,7 +26,7 @@ def test_register_contract(contract_builder, address):
 
 def test_execute_contract_supersede(account, contract_id, contract_executer):
     function_id = 0
-    new_issuer = 'AUELBbb6vPqfRq8hQqEPhKi9RbkXmCc9hD1'
+    new_issuer = 'new_issuer_addressXXXXXX'
     supersede_data = supersede_data_stack_gen(new_issuer)
     info = contract_executer.execute_contract(account, contract_id, function_id, supersede_data)
     return [info['id'], info['contractId']] # info
@@ -42,7 +42,7 @@ def test_execute_contract_issue(account, contract_id, contract_executer):
 def test_execute_contract_send(account, contract_id, contract_executer):
     function_id = 3
     amount = 100000
-    recipient = 'AU655ktGm8C6Kjh5fRHq6TLzmhMnjcuwUg6'
+    recipient = 'recipient_addressXXXXXX'
     send_data = send_data_stack_gen(recipient, amount)
     info = contract_executer.execute_contract(account, contract_id, function_id, send_data)
     return [info['id'], info['contractId']]
@@ -50,8 +50,8 @@ def test_execute_contract_send(account, contract_id, contract_executer):
 
 def test_execute_contract_transfer(account, contract_id, contract_executer):
     function_id = 4
-    sender = 'AUELBbb6vPqfRq8hQqEPhKi9RbkXmCc9hD1'
-    recipient = 'AU655ktGm8C6Kjh5fRHq6TLzmhMnjcuwUg6'
+    sender = 'sender_addressXXXXXX'
+    recipient = 'recipient_addressXXXXXX'
     amount = 100000
     transfer_data = transfer_data_stack_gen(sender, recipient, amount)
     info = contract_executer.execute_contract(account, contract_id, function_id, transfer_data)
@@ -68,7 +68,7 @@ def test_execute_contract_destroy(account, contract_id, contract_executer):
 
 def test_execute_contract_deposit(account, contract_id, contract_executer):
     function_id = 5
-    sender = 'AUELBbb6vPqfRq8hQqEPhKi9RbkXmCc9hD1'
+    sender = 'sender_addressXXXXXX'
     smart_contract = contract_id
     amount = 100000
     deposit_data = deposit_data_stack_gen(sender, smart_contract, amount)
@@ -78,7 +78,7 @@ def test_execute_contract_deposit(account, contract_id, contract_executer):
 
 def test_execute_contract_withdraw(account, contract_id, contract_executer):
     function_id = 6
-    recipient = 'AUELBbb6vPqfRq8hQqEPhKi9RbkXmCc9hD1'
+    recipient = 'recipient_addressXXXXXX'
     smart_contract = contract_id
     amount = 100000
     withdraw_data = withdraw_data_stack_gen(smart_contract, recipient, amount)
@@ -102,7 +102,7 @@ def test_execute_contract_max_supply(account, contract_id, contract_executer):
 
 def test_execute_contract_balance_of(account, contract_id, contract_executer):
     function_id = 9
-    holder = 'AUELBbb6vPqfRq8hQqEPhKi9RbkXmCc9hD1'
+    holder = 'holder_addressXXXXXX'
     balance_of_data = balance_of_data_stack_gen(holder)
     info = contract_executer.execute_contract(account, contract_id, function_id, balance_of_data)
     return [info['id'], info['contractId']]
@@ -258,7 +258,7 @@ if __name__ == "__main__":
         pv.throw_error(msg, InvalidStatus)
 
     if register_contract_status == 'Success':
-        address = 'AUELBbb6vPqfRq8hQqEPhKi9RbkXmCc9hD1'
+        address = 'holder_addressXXXXXX'
         print("get token balance: ")
         print("=" * 20)
         token_id = contract.token_id_from_bytes(contract_id, 0)
