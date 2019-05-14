@@ -1,3 +1,4 @@
+```shell
 import time
 import pyvsystems as pv
 from pyvsystems import Account
@@ -272,3 +273,4 @@ if __name__ == "__main__":
     else:
         msg = 'Register contract has not on the blockchain or has error!'
         pv.throw_error(msg, InvalidStatus)
+```
