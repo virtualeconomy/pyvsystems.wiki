@@ -364,11 +364,12 @@ def test_payment():
         history = my_account.get_tx_history(10)
         print("Payment history: {}".format(history))
         for record in history:
+            if not resp.get('proofs'):
+                continue
             sender_public_key = base58.b58decode(resp['proofs'][0]['publicKey'])
             sender_address = ts_chain.public_key_to_address(sender_public_key)
             if sender_address == my_account.address:
                 print("####### Send #######")
-
             else:
                 print("####### Received #######")
             print("From: {}".format(sender_address))
