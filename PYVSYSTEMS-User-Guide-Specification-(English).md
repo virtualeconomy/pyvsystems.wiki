@@ -364,9 +364,9 @@ def test_payment():
         history = my_account.get_tx_history(10)
         print("Payment history: {}".format(history))
         for record in history:
-            if not resp.get('proofs'):
+            if not record.get('proofs'):
                 continue
-            sender_public_key = base58.b58decode(resp['proofs'][0]['publicKey'])
+            sender_public_key = base58.b58decode(record['proofs'][0]['publicKey'])
             sender_address = ts_chain.public_key_to_address(sender_public_key)
             if sender_address == my_account.address:
                 print("####### Send #######")
@@ -375,7 +375,7 @@ def test_payment():
             print("From: {}".format(sender_address))
             print("To: {}".format(record['recipient']))
             print("Transaction ID: {}".format(record['id']))
-            display_time = datetime.datetime.fromtimestamp(resp['timestamp'] // 1000000000)
+            display_time = datetime.datetime.fromtimestamp(record['timestamp'] // 1000000000)
             print("Time: {}".format(display_time))
             print("Amount: {}".format(record['amount']))
             print("Transaction fee: {}".format(record['fee']))
