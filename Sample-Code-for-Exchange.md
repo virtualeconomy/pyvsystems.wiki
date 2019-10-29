@@ -319,7 +319,7 @@ If Transaction is fully confirmed, it will return `True`.
 If Transaction is sent but not confirmed or failed, it will return `False`.
 If Transaction does not exist, it will return `None`.
 
-## Check Transaction History
+## Check Transaction History by Address
 
 ```python
 import pyvsystems as pv
