@@ -145,22 +145,25 @@ Among of these balances, ```available``` is final balance which user could be us
 * Get Token info and account Token balance
 
 ```python
-from pyvsystems.contract_methods import token_id_from_bytes, get_token_balance
+import pyvsystems as pv
+from pyvsystems import Account
+from pyvsystems.contract import token_id_from_contract_id
 
-address = 'AU4mSZPtUwDD9sD3bT1TVBkgcZiq3SgE1n1'
+custom_wrapper = pv.create_api_wrapper('https://test.v.systems/api')
+chain = pv.Chain(chain_name='testnet', chain_id='T', address_version=5, api_wrapper=custom_wrapper)
+
+account = Account(chain=chain, address='AU4mSZPtUwDD9sD3bT1TVBkgcZiq3SgE1n1')
+
 contract_id = 'CFEBiQG3WtJNWFhtEj1CDDg6Wy7G6P7BPSy'
-custom_wrapper = pv.create_api_wrapper('http://test.v.systems:9922')
-token_id = token_id_from_bytes(contract_id, 0)
+token_id = token_id_from_contract_id(contract_id, 0)
 print("token_id: ", token_id)
-print("token info: ", get_token_info(custom_wrapper, token_id))
-print("token balance: ", get_token_balance(custom_wrapper, address, token_id))
+print("token balance: ", account.token_balance(token_id))
 ```
 
 Sample result:
 
 ```
 token_id:  TWurhe6uRbuUw566dKm89Jrc9whSkUMHSjNYtFEJn
-token info:  {'tokenId': 'TWurhe6uRbuUw566dKm89Jrc9whSkUMHSjNYtFEJn', 'contractId': 'CFEBiQG3WtJNWFhtEj1CDDg6Wy7G6P7BPSy', 'max': 2100000000000000, 'total': 100000000000000, 'unity': 100000000, 'description': '11'}
 token balance:  97675600000000
 ```
 
@@ -220,10 +223,13 @@ Sample result:
 ```python
 import pyvsystems as pv
 from pyvsystems import Account
-from pyvsystems.data_entry import *
+from pyvsystems.contract_helper import *
 
-SEND_NORMAL_TYPE_TOKEN_FUNC_INDEX = 3
-SEND_SPLIT_TYPE_TOKEN_FUNC_INDEX = 4
+token_without_split_helper = TokenWithoutSplitContractHelper()
+token_with_split_helper = TokenWithSplitContractHelper()
+
+SEND_NORMAL_TYPE_TOKEN_FUNC_INDEX = token_without_split_helper.send_function_index
+SEND_SPLIT_TYPE_TOKEN_FUNC_INDEX = token_with_split_helper.send_function_index
 
 # Known token info should store in DB
 known_token_info = {
@@ -251,9 +257,17 @@ def get_send_function_index(contract_id):
     return None
 
 
+def send_data_stack_gen(contract_id, recipient, amount):
+    if known_token_info.get(contract_id):
+        if known_token_info[contract_id]["contract_type"] == "TokenContract":
+            return token_without_split_helper.send_data_stack_generator(recipient, amount)
+        elif known_token_info[contract_id]["contract_type"] == "TokenContractWithSplit":
+            return token_with_split_helper.send_data_stack_generator(recipient, amount)
+    return None
+
 def send_token(account, contract_id, amount, recipient):
     function_id = get_send_function_index(contract_id)
-    send_data = send_data_stack_gen(recipient, amount)
+    send_data = send_data_stack_gen(contract_id, recipient, amount)
     info = account.execute_contract(contract_id, function_id, send_data)
     return info
 
