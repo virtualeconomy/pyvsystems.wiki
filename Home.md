@@ -7,3 +7,5 @@
 [[Sample Code for Smart Contract]]
 
 [[Sample Code for Exchange]]
+
+[[Sample Code for Lock Contract]]
