@@ -48,6 +48,8 @@ VJodouhmnHVDwtkBZ2NdgahT7NAgNE9EpWoZApzobhpua2nDL9D3sbHSoRRk8bEFeme2BHrXPdcq5VNJ
 |Init         |()    |()|Register a Non Fungible Token Contract|
 
 ```python
+non_fungible_contract_helper = NonFungibleContractHelper()
+
 non_fungible_contract_object = non_fungible_contract_helper.contract_object
 
 register_non_fungible_data_stack = non_fungible_contract_helper.register_data_stack_generator()
